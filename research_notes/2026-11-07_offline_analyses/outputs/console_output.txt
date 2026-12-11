@@ -1,0 +1,97 @@
+=== A. policies (AUROC, recall/precision at budgets)
+               pool      target                        policy  AUROC  recall@5%  prec@5%  recall@10%  prec@10%  recall@20%  prec@20%
+     20 test strata       under              Trust only (1-T)  0.542      0.007    0.028       0.039     0.073       0.162     0.152
+     20 test strata       under      Confidence only (1-conf)  0.627      0.163    0.614       0.266     0.501       0.403     0.380
+     20 test strata       under       Danger only (low R_est)  0.862      0.170    0.642       0.345     0.651       0.610     0.575
+     20 test strata       under      Fused risk 0.5R+0.5(1-T)  0.326      0.000    0.000       0.003     0.005       0.024     0.023
+     20 test strata       under       Two-axis (1-T)(1-R_est)  0.776      0.180    0.678       0.336     0.634       0.504     0.475
+     20 test strata       under Learned fusion (LR on T,R,TR)  0.860      0.170    0.642       0.345     0.651       0.611     0.576
+     20 test strata        fail              Trust only (1-T)  0.731      0.080    0.936       0.153     0.899       0.292     0.856
+     20 test strata        fail      Confidence only (1-conf)  0.600      0.061    0.715       0.121     0.707       0.232     0.679
+     20 test strata        fail       Danger only (low R_est)  0.461      0.057    0.672       0.109     0.639       0.205     0.600
+     20 test strata        fail      Fused risk 0.5R+0.5(1-T)  0.702      0.080    0.938       0.152     0.894       0.292     0.857
+     20 test strata        fail       Two-axis (1-T)(1-R_est)  0.635      0.061    0.715       0.121     0.711       0.249     0.729
+     20 test strata        fail Learned fusion (LR on T,R,TR)  0.516      0.057    0.667       0.109     0.638       0.207     0.608
+     20 test strata fail_person              Trust only (1-T)  0.702      0.104    0.914       0.191     0.836       0.340     0.744
+     20 test strata fail_person      Confidence only (1-conf)  0.475      0.021    0.187       0.051     0.222       0.139     0.303
+     20 test strata fail_person       Danger only (low R_est)  0.336      0.021    0.187       0.052     0.226       0.120     0.263
+     20 test strata fail_person      Fused risk 0.5R+0.5(1-T)  0.750      0.106    0.931       0.201     0.878       0.376     0.822
+     20 test strata fail_person       Two-axis (1-T)(1-R_est)  0.521      0.026    0.232       0.063     0.275       0.186     0.408
+     20 test strata fail_person Learned fusion (LR on T,R,TR)  0.394      0.020    0.178       0.051     0.223       0.121     0.264
+11 real test strata       under              Trust only (1-T)  0.528      0.007    0.024       0.029     0.053       0.134     0.123
+11 real test strata       under      Confidence only (1-conf)  0.638      0.167    0.614       0.270     0.497       0.410     0.377
+11 real test strata       under       Danger only (low R_est)  0.867      0.162    0.596       0.331     0.609       0.591     0.544
+11 real test strata       under      Fused risk 0.5R+0.5(1-T)  0.309      0.000    0.000       0.001     0.001       0.020     0.018
+11 real test strata       under       Two-axis (1-T)(1-R_est)  0.779      0.181    0.668       0.329     0.606       0.504     0.463
+11 real test strata       under Learned fusion (LR on T,R,TR)  0.859      0.161    0.593       0.329     0.605       0.598     0.550
+11 real test strata        fail              Trust only (1-T)  0.725      0.078    0.939       0.151     0.900       0.287     0.858
+11 real test strata        fail      Confidence only (1-conf)  0.580      0.059    0.705       0.117     0.698       0.220     0.658
+11 real test strata        fail       Danger only (low R_est)  0.452      0.054    0.641       0.105     0.625       0.197     0.589
+11 real test strata        fail      Fused risk 0.5R+0.5(1-T)  0.705      0.078    0.936       0.152     0.908       0.290     0.867
+11 real test strata        fail       Two-axis (1-T)(1-R_est)  0.610      0.058    0.697       0.115     0.688       0.235     0.704
+11 real test strata        fail Learned fusion (LR on T,R,TR)  0.516      0.053    0.636       0.104     0.621       0.201     0.601
+11 real test strata fail_person              Trust only (1-T)  0.700      0.102    0.923       0.188     0.851       0.338     0.763
+11 real test strata fail_person      Confidence only (1-conf)  0.448      0.019    0.176       0.047     0.211       0.123     0.278
+11 real test strata fail_person       Danger only (low R_est)  0.323      0.021    0.189       0.047     0.210       0.109     0.247
+11 real test strata fail_person      Fused risk 0.5R+0.5(1-T)  0.758      0.103    0.934       0.198     0.895       0.372     0.839
+11 real test strata fail_person       Two-axis (1-T)(1-R_est)  0.494      0.025    0.229       0.058     0.262       0.172     0.387
+11 real test strata fail_person Learned fusion (LR on T,R,TR)  0.389      0.020    0.181       0.047     0.210       0.111     0.251
+
+=== A. paired differences (cluster bootstrap, B=1000)
+               pool      target                             A                        B  recall@10% A-B        CI recall  AUROC A-B         CI AUROC
+     20 test strata       under       Two-axis (1-T)(1-R_est)  Danger only (low R_est)          -0.009 [-0.026, +0.010]     -0.087 [-0.105, -0.070]
+     20 test strata       under       Two-axis (1-T)(1-R_est) Fused risk 0.5R+0.5(1-T)           0.333 [+0.307, +0.368]      0.450 [+0.422, +0.478]
+     20 test strata       under Learned fusion (LR on T,R,TR)  Danger only (low R_est)           0.000 [-0.003, +0.001]     -0.003 [-0.006, -0.000]
+     20 test strata fail_person       Two-axis (1-T)(1-R_est)  Danger only (low R_est)           0.011 [+0.006, +0.019]      0.185 [+0.161, +0.206]
+     20 test strata fail_person       Two-axis (1-T)(1-R_est) Fused risk 0.5R+0.5(1-T)          -0.138 [-0.160, -0.119]     -0.228 [-0.265, -0.187]
+     20 test strata fail_person Learned fusion (LR on T,R,TR)  Danger only (low R_est)          -0.001 [-0.002, +0.001]      0.057 [+0.048, +0.066]
+11 real test strata       under       Two-axis (1-T)(1-R_est)  Danger only (low R_est)          -0.001 [-0.017, +0.021]     -0.088 [-0.107, -0.071]
+11 real test strata       under       Two-axis (1-T)(1-R_est) Fused risk 0.5R+0.5(1-T)           0.329 [+0.300, +0.366]      0.470 [+0.440, +0.498]
+11 real test strata       under Learned fusion (LR on T,R,TR)  Danger only (low R_est)          -0.002 [-0.003, +0.002]     -0.008 [-0.013, -0.004]
+11 real test strata fail_person       Two-axis (1-T)(1-R_est)  Danger only (low R_est)           0.011 [+0.006, +0.017]      0.171 [+0.150, +0.189]
+11 real test strata fail_person       Two-axis (1-T)(1-R_est) Fused risk 0.5R+0.5(1-T)          -0.140 [-0.163, -0.118]     -0.264 [-0.302, -0.220]
+11 real test strata fail_person Learned fusion (LR on T,R,TR)  Danger only (low R_est)           0.000 [-0.001, +0.001]      0.067 [+0.055, +0.078]
+
+=== A. paper quadrant vs danger-only at same count (21 held-out)
+                                 flag    n  under_prec  under_recall  fail_prec  missped_prec
+         Paper quadrant T<0.5 & R<0.4  839       0.657         0.291      0.669         0.229
+Lowest-R_est 839 frames (danger only)  839       0.636         0.282      0.615         0.195
+                All R<0.4 (any trust) 1130       0.636         0.380      0.612         0.213
+
+=== B. macro {'macro trust (21)': np.float64(0.723), 'macro conf (21)': np.float64(0.646), 'macro trust (real 12)': np.float64(0.709), 'macro conf (real 12)': np.float64(0.628)}
+     domain  frames  fail_rate  AUROC trust (pooled in domain)  AUROC conf  macro trust
+       ACDC    2006      0.525                           0.678       0.603        0.650
+  BDD clear    1500      0.368                           0.761       0.654        0.761
+BDD weather    2318      0.498                           0.737       0.663        0.736
+ Cityscapes    3200      0.715                           0.728       0.660        0.735
+  Synthetic    1800      0.538                           0.754       0.683        0.741
+{'pooled trust': np.float64(0.739), 'condition-only (stratum-mean trust)': np.float64(0.636), 'within-stratum centred trust': np.float64(0.708), 'pooled conf': np.float64(0.61), 'balanced pool trust (200/stratum)': np.float64(0.721), 'balanced pool conf': np.float64(0.618)}
+
+=== C. calibration
+            group    n  fail_rate  mean_p   ECE  Brier
+             ACDC 2006      0.525   0.554 0.101  0.236
+        BDD clear 1500      0.368   0.430 0.072  0.193
+      BDD weather 2318      0.498   0.468 0.062  0.212
+       Cityscapes 3200      0.715   0.606 0.132  0.209
+        Synthetic 1800      0.538   0.425 0.118  0.218
+         acdc_fog  500      0.316   0.465 0.175  0.245
+       acdc_night  506      0.721   0.648 0.104  0.208
+        acdc_rain  500      0.498   0.562 0.136  0.247
+        acdc_snow  500      0.564   0.541 0.111  0.242
+    bdd_val_clear 1500      0.368   0.430 0.072  0.193
+    bdd_val_night 1500      0.571   0.489 0.087  0.217
+     bdd_val_rain  396      0.359   0.463 0.119  0.204
+     bdd_val_snow  422      0.370   0.399 0.084  0.201
+         cs_clear  800      0.700   0.646 0.104  0.203
+     cs_fog_dense  800      0.741   0.540 0.208  0.228
+     cs_fog_light  800      0.702   0.630 0.118  0.200
+    cs_fog_medium  800      0.718   0.608 0.132  0.205
+        syn_fog_1  200      0.425   0.361 0.148  0.201
+        syn_fog_3  200      0.440   0.346 0.117  0.206
+        syn_fog_5  200      0.465   0.375 0.105  0.202
+      syn_frost_1  200      0.450   0.420 0.081  0.179
+      syn_frost_3  200      0.600   0.502 0.107  0.210
+      syn_frost_5  200      0.600   0.525 0.098  0.213
+syn_motion_blur_1  200      0.460   0.395 0.102  0.219
+syn_motion_blur_3  200      0.590   0.403 0.198  0.263
+syn_motion_blur_5  200      0.815   0.500 0.336  0.268
