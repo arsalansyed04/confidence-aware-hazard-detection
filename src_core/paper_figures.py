@@ -1,4 +1,4 @@
-"""Redraws the trust x danger figure and the risk-coverage figure for the manuscript.
+"""Redraws the trust x danger figure and the risk-coverage figure for clarity.
 
 Reads only results/core/trust/trust_scores.csv; writes results/paper/ and paper/figures/.
 Held-out real frames only: the trust model's own training frames (bdd_train_clear) and the
