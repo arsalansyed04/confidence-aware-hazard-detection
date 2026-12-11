@@ -1,0 +1,13 @@
+pool,target,A,B,recall@10% A-B,CI recall,AUROC A-B,CI AUROC
+20 test strata,under,Two-axis (1-T)(1-R_est),Danger only (low R_est),-0.009101251422070522,"[-0.026, +0.010]",-0.0869765103870167,"[-0.105, -0.070]"
+20 test strata,under,Two-axis (1-T)(1-R_est),Fused risk 0.5R+0.5(1-T),0.3333333333333333,"[+0.307, +0.368]",0.4498643262761344,"[+0.422, +0.478]"
+20 test strata,under,"Learned fusion (LR on T,R,TR)",Danger only (low R_est),0.0,"[-0.003, +0.001]",-0.0028733117470318703,"[-0.006, -0.000]"
+20 test strata,fail_person,Two-axis (1-T)(1-R_est),Danger only (low R_est),0.011034820990681711,"[+0.006, +0.019]",0.18479613697593839,"[+0.161, +0.206]"
+20 test strata,fail_person,Two-axis (1-T)(1-R_est),Fused risk 0.5R+0.5(1-T),-0.13781265326140266,"[-0.160, -0.119]",-0.22843995948616902,"[-0.265, -0.187]"
+20 test strata,fail_person,"Learned fusion (LR on T,R,TR)",Danger only (low R_est),-0.0007356547327121155,"[-0.002, +0.001]",0.057058185998272004,"[+0.048, +0.066]"
+11 real test strata,under,Two-axis (1-T)(1-R_est),Danger only (low R_est),-0.0014450867052023253,"[-0.017, +0.021]",-0.08786233077893457,"[-0.107, -0.071]"
+11 real test strata,under,Two-axis (1-T)(1-R_est),Fused risk 0.5R+0.5(1-T),0.32875722543352603,"[+0.300, +0.366]",0.4697217855058275,"[+0.440, +0.498]"
+11 real test strata,under,"Learned fusion (LR on T,R,TR)",Danger only (low R_est),-0.00216763005780346,"[-0.003, +0.002]",-0.008069185291182501,"[-0.013, -0.004]"
+11 real test strata,fail_person,Two-axis (1-T)(1-R_est),Danger only (low R_est),0.011480718280836036,"[+0.006, +0.017]",0.17110548589781072,"[+0.150, +0.189]"
+11 real test strata,fail_person,Two-axis (1-T)(1-R_est),Fused risk 0.5R+0.5(1-T),-0.14012363850456283,"[-0.163, -0.118]",-0.2642817081078752,"[-0.302, -0.220]"
+11 real test strata,fail_person,"Learned fusion (LR on T,R,TR)",Danger only (low R_est),0.0,"[-0.001, +0.001]",0.06665408174190385,"[+0.055, +0.078]"
