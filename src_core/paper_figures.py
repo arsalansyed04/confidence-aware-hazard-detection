@@ -79,7 +79,7 @@ def quadrant_figure(d: pd.DataFrame, path: Path) -> None:
         for j in range(4):
             v = mat[i, j]
             ax.text(j, i, "n<10" if np.isnan(v) else f"{v:.0%}", ha="center", va="center", fontsize=6.5,
-                    color="white" if (not np.isnan(v) and v > 0.55) else INK)
+                    color="#dcdcdc" if (not np.isnan(v) and v > 0.55) else INK)
     ax.set_xticks(range(4), ["low D\nlow T", "low D\nhigh T", "high D\nlow T", "high D\nhigh T"], fontsize=6.5)
     ax.set_yticks(range(len(CONDITIONS)), CONDITIONS)
     ax.set_title(r"share with $\Delta > 0.1$", fontsize=8, color=INK)
@@ -144,6 +144,8 @@ def main() -> None:
     risk_coverage_figure(d, OUT / "risk_coverage_v2.pdf")
     for name in ("quadrant_v2.pdf", "risk_coverage_v2.pdf"):
         shutil.copy(OUT / name, PAPER_FIG / name)
+    # the manuscript embeds the quadrant figure as an image, so it carries no extractable white-on-dark text
+    shutil.copy(OUT / "quadrant_v2.png", PAPER_FIG / "quadrant_v2.png")
     print("frames used:", len(d), d.groupby("weather_gt").size().to_dict())
 
 
